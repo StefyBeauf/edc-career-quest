@@ -81,8 +81,9 @@ export const NUMEROS_EPREUVES = [1, 2, 3, 4] as const
 // Une partie locale est purgée 24 h après sa création (CLAUDE.md, section 3.2).
 export const DUREE_VIE_PARTIE_MS = 24 * 60 * 60 * 1000
 
-// Durée de chaque épreuve en minutes (fiche v3).
-export const DUREES_EPREUVES_MIN: Record<number, number> = { 1: 15, 2: 30, 3: 25, 4: 20 }
+// Durée de chaque épreuve en minutes (fiche v3). Phase 2 resserrée le 2026-12-01 (demande de
+// Stéphanie : plus de pression) : épreuve 3 de 25 à 18 min, épreuve 4 de 20 à 15 min.
+export const DUREES_EPREUVES_MIN: Record<number, number> = { 1: 15, 2: 30, 3: 18, 4: 15 }
 export const PHASE_EPREUVE: Record<number, 1 | 2> = { 1: 1, 2: 1, 3: 2, 4: 2 }
 // Dernière épreuve de la phase 1 : la pause verrouillée suit.
 export const DERNIERE_EPREUVE_PHASE_1 = 2
@@ -455,17 +456,17 @@ export const epreuves: Epreuve[] = [
     titre: 'Sauver la réputation de STRYDE',
     dureeMin: DUREES_EPREUVES_MIN[3],
     phase: PHASE_EPREUVE[3],
-    situation: 'Une publication devient virale : STRYDE est accusée d’avoir copié le design d’une sneaker concurrente. Les commentaires s’enchaînent et le client vous appelle.',
+    situation: 'Une publication devient virale : STRYDE est accusée d’avoir copié le design d’une sneaker concurrente. Les commentaires s’enchaînent, les précommandes chutent d’heure en heure et le client vous appelle. Chaque minute compte.',
     travailDemande: [
-      'Séparez les faits des accusations.',
-      'Identifiez les risques pour la marque.',
-      'Construisez un plan de réaction argumenté et rédigez le message officiel de STRYDE.',
+      'Il n’y a pas de bonne réponse : ni « on dément tout », ni « on s’excuse et on retire le modèle ». Décidez ce que STRYDE dit maintenant, ce qu’elle ne dit pas encore, et ce qu’elle fait dans les 48 heures.',
+      'Arbitrez entre aller vite et tout vérifier : quel risque acceptez-vous de prendre ?',
+      'Appuyez-vous sur VOS choix précédents (positionnement, concept, décision sur le créateur) et sur les faits précis de votre crise : une réponse qui pourrait s’appliquer à n’importe quelle marque fera perdre beaucoup de points.',
       'Aucune recherche de cas réel n’est demandée. Aucune expertise juridique n’est attendue.',
     ],
     champs: [
-      { id: 'decision', label: LABEL_DECISION, aide: 'Votre plan de réaction : quoi, qui, quand.', maxCaracteres: 1000 },
-      { id: 'pourquoi', label: LABEL_POURQUOI, aide: AIDE_POURQUOI, maxCaracteres: 700 },
-      { id: 'message', label: 'Message officiel au public', aide: 'Le texte que STRYDE publierait.', maxCaracteres: 600 },
+      { id: 'decision', label: LABEL_DECISION, aide: 'Ce que STRYDE dit maintenant, ce qu’elle tait pour l’instant, ce qu’elle fait dans les 48 h. Citez au moins un fait précis de votre crise.', maxCaracteres: 1000 },
+      { id: 'pourquoi', label: LABEL_POURQUOI, aide: 'Quel risque acceptez-vous de prendre, et pourquoi celui-là plutôt qu’un autre ?', maxCaracteres: 700 },
+      { id: 'message', label: 'Message officiel au public', aide: 'Le texte que STRYDE publierait, écrit par l’équipe : 3 phrases maximum, sans formule toute faite.', maxCaracteres: 600 },
     ],
     competences: ['Gestion de crise', 'Communication responsable', 'Esprit critique'],
   },
@@ -474,17 +475,18 @@ export const epreuves: Epreuve[] = [
     titre: 'L’ultimatum',
     dureeMin: DUREES_EPREUVES_MIN[4],
     phase: PHASE_EPREUVE[4],
-    situation: 'Trois alertes arrivent en même temps. Tout ne peut pas être traité à la fois, mais tout doit être décidé.',
+    situation: 'Trois alertes arrivent en même temps. Tout ne peut pas être traité à la fois, mais tout doit être décidé. Stéphanie Vador attend votre plan avant la fin du compte à rebours : passé ce délai, elle appelle une autre agence.',
     travailDemande: [
-      'Construisez un plan d’urgence priorisé.',
-      'Répartissez les responsabilités dans l’agence.',
-      'Rédigez un message professionnel au client.',
+      'Vous ne pouvez pas tout sauver. Choisissez ce que vous sacrifiez (une action, un canal, une promesse, une date…) et ce que vous protégez à tout prix.',
+      'Construisez un plan d’urgence priorisé à partir de VOS décisions précédentes : un plan d’urgence « type », sans lien avec votre parcours, fera perdre beaucoup de points.',
+      'Réglez le conflit entre vos deux collaborateurs : qui tranche, et sur quoi ?',
+      'Rédigez un message à Stéphanie Vador qui ne promet que ce que vous pouvez tenir.',
     ],
     champs: [
-      { id: 'decision', label: LABEL_DECISION, aide: 'Votre plan d’urgence, dans l’ordre de priorité.', maxCaracteres: 900 },
-      { id: 'pourquoi', label: LABEL_POURQUOI, aide: AIDE_POURQUOI, maxCaracteres: 600 },
-      { id: 'responsabilites', label: 'Répartition des responsabilités', aide: 'Qui fait quoi dans l’agence.', maxCaracteres: 400 },
-      { id: 'messageClient', label: 'Message au client', aide: 'Le message que vous envoyez à Stéphanie Vador maintenant.', maxCaracteres: 500 },
+      { id: 'decision', label: LABEL_DECISION, aide: 'Dans l’ordre de priorité : ce que vous faites, ce que vous sacrifiez, ce que vous protégez.', maxCaracteres: 900 },
+      { id: 'pourquoi', label: LABEL_POURQUOI, aide: 'Que va coûter votre sacrifice, et pourquoi est-ce le moins grave ?', maxCaracteres: 600 },
+      { id: 'responsabilites', label: 'Répartition des responsabilités', aide: 'Qui fait quoi dans l’agence, et qui tranche le conflit entre vos deux collaborateurs.', maxCaracteres: 400 },
+      { id: 'messageClient', label: 'Message au client', aide: 'Le message que vous envoyez à Stéphanie Vador maintenant, écrit par l’équipe, sans promettre ce que vous ne pouvez pas tenir.', maxCaracteres: 500 },
     ],
     competences: ['Priorisation', 'Gestion de conflit', 'Posture professionnelle sous pression'],
   },
@@ -517,11 +519,11 @@ export const REBONDISSEMENTS: Rebondissement[] = [
     texte: 'Un créateur de contenu vient de nous contacter : il propose une collaboration pour le lancement. Son profil est intéressant, mais je ne veux pas de mauvaise surprise. Acceptez-vous, refusez-vous ou négociez-vous ce partenariat ?',
   },
   {
-    id: 'R3', epreuve: 3, minute: 10, categorie: 'Alerte client — Réaction immédiate', messageClient: true,
+    id: 'R3', epreuve: 3, minute: 5, categorie: 'Alerte client — Réaction immédiate', messageClient: true,
     texte: 'Je ne peux pas laisser cette polémique grossir pendant des heures. Je veux une prise de parole publique de STRYDE tout de suite. Je sais que tout n’est pas encore vérifié, mais chaque heure de silence nous coûte des précommandes.',
   },
   {
-    id: 'R4', epreuve: 3, minute: 15, categorie: 'Nouvelle information — Origine du design', messageClient: false,
+    id: 'R4', epreuve: 3, minute: 10, categorie: 'Nouvelle information — Origine du design', messageClient: false,
     texte: '',
   },
 ]
@@ -535,6 +537,8 @@ export const textesEpreuve = {
   alertesRecues: 'Alertes reçues pendant l’épreuve',
   votreDecision: 'Votre décision',
   rechercheAutorisee: 'Recherche Internet et outils d’IA autorisés. Vos décisions, elles, doivent venir de l’équipe.',
+  // Phase 2 (2026-12-01, demande de Stéphanie) : épreuves sans IA, enjeux de points renforcés.
+  sansIA: 'Phase 2 : sans outil d’IA. Vos décisions s’appuient sur votre parcours et les faits du dossier. Les enjeux sont plus forts : une réponse générique coûte cher.',
   ouvrirDossier: 'Consulter le dossier client',
   rappelTitre: 'Rappel de vos décisions',
   ajouterCanal: '+ Ajouter un canal',

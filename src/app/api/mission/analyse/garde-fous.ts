@@ -48,7 +48,7 @@ function contientTexteRedige(feedback: string, reponsesEquipe: string): boolean 
 }
 
 export function validerSortieEpreuve(brut: string, numero: number, reponsesEquipe: string): AnalyseEpreuveIA | null {
-  const analyse = validerAnalyseEpreuve(extraireJSON(brut))
+  const analyse = validerAnalyseEpreuve(extraireJSON(brut), numero)
   if (!analyse) return null
   const feedback = [analyse.reaction_ceo, analyse.consequence].join(' ')
   const f = normaliser(feedback)

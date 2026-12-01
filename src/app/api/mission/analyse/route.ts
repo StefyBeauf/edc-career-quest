@@ -6,7 +6,7 @@ import {
 } from '@/lib/content/univers3-marketing-m2'
 import { PROMPT_SYSTEME_ANALYSE, PROMPT_SYSTEME_VERDICT } from './prompt'
 import { validerSortieEpreuve, validerSortieVerdict } from './garde-fous'
-import { INDICATEURS_IDS, MAX_REACTION, MAX_RESUME, type IndicateurIdIA } from './schema'
+import { bornesVariation, INDICATEURS_IDS, MAX_REACTION, MAX_RESUME, type IndicateurIdIA } from './schema'
 
 // Route d'analyse IA de la Mission 2 B3 Marketing Digital, v3 (CLAUDE.md, section 3.5).
 // Deux types d'appel : « epreuve » (1 par validation : variations, réaction de Stéphanie Vador,
@@ -190,6 +190,7 @@ function construireAnalyse(c: Record<string, unknown>): { contenu: string; numer
     `<alertes_recues>\n${alertes.join('\n') || '(aucune alerte pendant cette épreuve)'}\n</alertes_recues>`,
     `<memoire_client>\n${memoire.join('\n') || '(premier échange avec l\'agence)'}\n</memoire_client>`,
     `<indicateurs_avant_epreuve>\n${INDICATEURS_IDS.map(id => `${id} : ${scores[id]}/25`).join(' ; ')}\nConfiance du client avant l'épreuve : ${scores.confiance}/25, palier « ${tonCeo(scores.confiance)} ».\n</indicateurs_avant_epreuve>`,
+    `<bareme_epreuve>\nVariation autorisée pour cette épreuve : entier de ${bornesVariation(n).min} à +${bornesVariation(n).max} par indicateur.${n >= 3 ? ' Phase 2 : enjeux renforcés et ancrage obligatoire (voir tes instructions).' : ''}\n</bareme_epreuve>`,
     `<reponse_equipe>\n${lignes.join('\n')}\n</reponse_equipe>`,
     `Analyse la décision de l'agence pour l'épreuve ${n} et réponds uniquement par l'objet JSON demandé.`,
   ].join('\n\n')

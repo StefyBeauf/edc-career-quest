@@ -9,6 +9,9 @@ export type IndicateurIdIA = (typeof INDICATEURS_IDS)[number]
 // Grille commune : variation entière de -5 à +3 par indicateur et par épreuve.
 export const VARIATION_MIN = -5
 export const VARIATION_MAX = 3
+// Phase 2 (épreuves 3 et 4) : enjeux renforcés (demande de Stéphanie, 2026-12-01).
+export const bornesVariation = (numero: number) =>
+  numero >= 3 ? { min: -8, max: 5 } : { min: VARIATION_MIN, max: VARIATION_MAX }
 
 // Longueurs maximales des textes renvoyés (au-delà : tronqués proprement).
 export const MAX_REACTION = 420
@@ -51,7 +54,8 @@ export function compterPhrases(texte: string): number {
 const estTexte = (v: unknown): v is string => typeof v === 'string' && v.trim().length > 0
 
 /** Valide l'objet JSON d'une analyse d'épreuve. Variations hors plage ou non entières, réaction trop longue : rejet. */
-export function validerAnalyseEpreuve(o: unknown): AnalyseEpreuveIA | null {
+export function validerAnalyseEpreuve(o: unknown, numero = 1): AnalyseEpreuveIA | null {
+  const { min, max } = bornesVariation(numero)
   if (!o || typeof o !== 'object') return null
   const x = o as Record<string, unknown>
   const v = x.variations as Record<string, unknown> | undefined
@@ -59,7 +63,7 @@ export function validerAnalyseEpreuve(o: unknown): AnalyseEpreuveIA | null {
   const variations = {} as Record<IndicateurIdIA, number>
   for (const id of INDICATEURS_IDS) {
     const n = v[id]
-    if (typeof n !== 'number' || !Number.isInteger(n) || n < VARIATION_MIN || n > VARIATION_MAX) return null
+    if (typeof n !== 'number' || !Number.isInteger(n) || n < min || n > max) return null
     variations[id] = n
   }
   if (!estTexte(x.reaction_ceo) || !estTexte(x.consequence) || !estTexte(x.resume_decision)) return null

@@ -121,7 +121,7 @@ export default function EcranEpreuve({ epreuve, etat, onReponse, onBlur, onValid
               <button type="button" onClick={onOuvrirDossier} className="text-sm font-bold underline underline-offset-4" style={{ color: STRYDE.orange }}>
                 {T.ouvrirDossier}
               </button>
-              <span className="text-xs" style={{ color: STRYDE.texteSecondaire }}>{T.rechercheAutorisee}</span>
+              <span className="text-xs" style={{ color: STRYDE.texteSecondaire }}>{epreuve.phase === 2 ? T.sansIA : T.rechercheAutorisee}</span>
             </div>
             {annexe}
           </Bloc>

@@ -685,6 +685,12 @@ Livrables attendus :
 
 ### Journal
 
+**2026-12-01 — M2 v3 : phase 2 durcie en pleine séance** (demande de Stéphanie : équipes trop appuyées sur l'IA, pas assez sous pression). Changements sans effacement des parties en cours (`VERSION_ETAT` inchangé) :
+- Épreuves 3 et 4 « sans outil d'IA » (bandeau), consignes d'ancrage sur le parcours de l'équipe, situations plus pressantes.
+- Barème phase 2 : variation de -8 à +5 (phase 1 inchangée, -5 à +3) ; réponse générique sanctionnée (crédibilité et adaptation -4 à -8), sans prétendre détecter l'usage d'une IA. Test IA réel : réponse type -26 points, réponse ancrée -2.
+- Épreuves 3 et 4 transformées en dilemmes (ni oui ni non : ce qu'on dit / tait, ce qu'on sacrifie / protège, risque accepté). Test IA épreuve 4 : réponse binaire -28, réponse générique -28, arbitrage ancré -5 à -14 (Haiku encore sévère : calibrage à revoir après la séance).
+- Durées : épreuve 3 de 25 à 18 min (R3 à +5, R4 à +10), épreuve 4 de 20 à 15 min. Jeu effectif total : 78 min (accroche « 90 minutes » non modifiée).
+
 **2026-11-27 — M2 v3 : équipe dirigeante, photos produits, capacité d'adaptation** (demande de Stéphanie). **Déployé en production** le 2026-11-27 (commit `e10dc5b`, déploiement `dpl_886PdonyhEkAPxrrLwUCGPniiFgf`). Retour arrière possible vers `dpl_77Kz39Gbfx1LGVpPMoFdEAqZih6n`. Vérifié en ligne : 4 images, page du groupe, analyse IA avec l'indicateur `adaptation`, admin M2 protégée (401).
 - Dossier client : STRYDE fondée par Stéphanie Vador, entourée d'Inès Ferrand (marketing & communication), Malik Benhamou (artistique & produit), Clara Nguyen (finances & opérations). Rubrique « Équipe dirigeante » avec le portrait de la CEO. Stéphanie Vador est l'unique interlocutrice. Les croquis (conception, variantes de crise, R4) sont désormais attribués à Malik Benhamou.
 - Collection : packshots `origin.webp`, `impact.webp`, `shadow.webp` dans `public/univers3/stryde/`.
