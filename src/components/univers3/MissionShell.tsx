@@ -3,7 +3,7 @@
 import type { ReactNode } from 'react'
 import type { Group } from '@/types'
 import { specialisationB3, type SpecialisationB3Id } from '@/lib/content/univers3'
-import Mission1SeVendre from './Mission1SeVendre'
+import Mission1SignatureCommerciale from './Mission1SignatureCommerciale'
 import Mission1SignatureDigitale from './Mission1SignatureDigitale'
 import Mission2MarketingUnderPressure from './Mission2MarketingUnderPressure'
 import Mission2ReunionEfficace from './Mission2ReunionEfficace'
@@ -18,7 +18,7 @@ type RenduMission = (p: { total: number; slug: string }) => ReactNode
 
 const COMPOSANTS: Record<SpecialisationB3Id, Record<number, RenduMission>> = {
   negociation: {
-    1: p => <Mission1SeVendre total={p.total} slug={p.slug} />,
+    1: p => <Mission1SignatureCommerciale total={p.total} slug={p.slug} />,
     2: p => <Mission2ReunionEfficace total={p.total} />,
     3: p => <Mission3ImmersionControle total={p.total} />,
   },

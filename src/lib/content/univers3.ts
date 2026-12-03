@@ -450,7 +450,7 @@ export const B3_SPECIALISATIONS: SpecialisationB3[] = [
     actif: true,
     codesGroupe: ['negociation'],
     missions: [
-      { numero: 1, titre: 'Se vendre sans se survendre', thematique: 'Positionnement commercial', statut: 'disponible' },
+      { numero: 1, titre: 'Trouver sa signature commerciale', thematique: 'Positionnement commercial', statut: 'disponible' },
       { numero: 2, titre: 'Conduite de réunion efficace', thematique: 'Réunion', statut: 'disponible' },
       { numero: 3, titre: '48h pour reprendre le contrôle', thematique: 'Mission immersive', statut: 'disponible' },
       { numero: 4, titre: 'Mission à venir', thematique: 'À définir', statut: 'a-venir' },
