@@ -46,7 +46,7 @@ interface Etat {
   cartesRecues: string[]
   carteRetenue: string | null
   // Étape 6
-  miroirFait?: boolean // « Le miroir professionnel », avant la fiche finale
+  miroirFait?: boolean // « Le miroir professionnel », en ouverture de la mission
   axe: string | null
   axeChamps: Record<AxeCle, string>
   axeValide: boolean
@@ -446,7 +446,11 @@ export default function Mission1SignatureCommerciale({ total, slug }: { total: n
       )}
 
       {/* ═══ ACCUEIL ═══ */}
-      {etat.etape === 0 && (
+      {etat.etape === 0 && !etat.miroirFait && (
+        <MiroirProfessionnel slug={slug} onTermine={() => { maj({ miroirFait: true }); window.scrollTo({ top: 0 }) }} />
+      )}
+
+      {etat.etape === 0 && etat.miroirFait && (
         <div className="space-y-4">
           <div className="rounded-2xl p-5 space-y-2" style={STYLE_CARTE}>
             <p className="text-xs font-black uppercase tracking-widest" style={{ color: 'rgba(201,168,76,0.7)', fontFamily: 'monospace' }}>
@@ -749,11 +753,7 @@ export default function Mission1SignatureCommerciale({ total, slug }: { total: n
       )}
 
       {/* ═══ ÉTAPE 6 — Axe de progression, puis fiche finale (Mode 2) ═══ */}
-      {etat.etape === 6 && !etat.axeValide && !etat.miroirFait && (
-        <MiroirProfessionnel slug={slug} onTermine={() => { maj({ miroirFait: true }); window.scrollTo({ top: 0 }) }} />
-      )}
-
-      {etat.etape === 6 && !etat.axeValide && etat.miroirFait && (
+      {etat.etape === 6 && !etat.axeValide && (
         <div className="space-y-4">
           <ExerciseHeader numero={6} titre="Ma fiche finale" consigne="Choisis d'abord ton axe de progression pour cette année." mode="validation" />
 
