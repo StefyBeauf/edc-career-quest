@@ -10,6 +10,7 @@ import { compterMots, melanger, type FeedbackMission, type AmorcePitch } from '@
 import ExerciseStepper from './shared/ExerciseStepper'
 import ExerciseHeader from './shared/ExerciseHeader'
 import MissionHeader from './shared/MissionHeader'
+import MiroirProfessionnel from './MiroirProfessionnel'
 
 // B3 Négociation — Mission 1 « Trouver sa signature commerciale ».
 // Copie transposée de Mission1SignatureDigitale.tsx (parcours Marketing Digital), sans le modifier.
@@ -45,6 +46,7 @@ interface Etat {
   cartesRecues: string[]
   carteRetenue: string | null
   // Étape 6
+  miroirFait?: boolean // « Le miroir professionnel », avant la fiche finale
   axe: string | null
   axeChamps: Record<AxeCle, string>
   axeValide: boolean
@@ -747,7 +749,11 @@ export default function Mission1SignatureCommerciale({ total, slug }: { total: n
       )}
 
       {/* ═══ ÉTAPE 6 — Axe de progression, puis fiche finale (Mode 2) ═══ */}
-      {etat.etape === 6 && !etat.axeValide && (
+      {etat.etape === 6 && !etat.axeValide && !etat.miroirFait && (
+        <MiroirProfessionnel slug={slug} onTermine={() => { maj({ miroirFait: true }); window.scrollTo({ top: 0 }) }} />
+      )}
+
+      {etat.etape === 6 && !etat.axeValide && etat.miroirFait && (
         <div className="space-y-4">
           <ExerciseHeader numero={6} titre="Ma fiche finale" consigne="Choisis d'abord ton axe de progression pour cette année." mode="validation" />
 
